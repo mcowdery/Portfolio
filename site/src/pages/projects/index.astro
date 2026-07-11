@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<BaseLayout title="Projects">
+  <h1>Projects</h1>
+  <p>
+    Personal and open-source projects. Work I've done for my employer is
+    confidential and isn't shown here — see <a href="/about">About</a> for
+    the skills those roles cover.
+  </p>
+
+  {
+    projects.length === 0 ? (
+      <p class="empty-state">More projects coming soon.</p>
+    ) : (
+      projects.map((project) => (
+        <a class="card" href={`/projects/${project.slug}`} style="display:block; text-decoration:none; color:inherit;">
+          <h3>{project.data.title}</h3>
+          <p>{project.data.summary}</p>
+          <div class="tags">
+            {project.data.tags.map((tag: string) => <span class="tag">{tag}</span>)}
+          </div>
+        </a>
+      ))
+    )
+  }
+</BaseLayout>

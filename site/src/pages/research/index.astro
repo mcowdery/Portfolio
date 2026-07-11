@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const papers = (await getCollection('research')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<BaseLayout title="Research">
+  <h1>Research</h1>
+  <p>Papers and write-ups from my academic work.</p>
+
+  {
+    papers.length === 0 ? (
+      <p class="empty-state">Coming soon.</p>
+    ) : (
+      papers.map((paper) => (
+        <a class="card" href={`/research/${paper.slug}`} style="display:block; text-decoration:none; color:inherit;">
+          <h3>{paper.data.title}</h3>
+          <p>{paper.data.summary}</p>
+          {paper.data.institution && <p class="empty-state">{paper.data.institution}</p>}
+        </a>
+      ))
+    )
+  }
+</BaseLayout>

@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const papers = await getCollection('research');
+  return papers.map((paper) => ({
+    params: { slug: paper.slug },
+    props: { paper },
+  }));
+}
+
+const { paper } = Astro.props;
+const { Content } = await paper.render();
+---
+
+<BaseLayout title={paper.data.title} description={paper.data.summary}>
+  <h1>{paper.data.title}</h1>
+  {paper.data.institution && <p class="empty-state">{paper.data.institution}</p>}
+  {paper.data.pdfUrl && <p><a href={paper.data.pdfUrl}>Download PDF</a></p>}
+  <Content />
+</BaseLayout>

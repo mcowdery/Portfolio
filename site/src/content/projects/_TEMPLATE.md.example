@@ -1,0 +1,14 @@
+---
+title: "Project Name"
+summary: "One or two sentences describing what it does and what you used."
+tags: ["Terraform", "Kubernetes"]
+date: 2026-01-01
+repoUrl: "https://github.com/you/project"
+liveUrl: "https://example.com"
+featured: false
+---
+
+Longer write-up: the problem, your approach, and what you'd do differently.
+
+To use: copy this file into `src/content/projects/`, rename it (drop the
+`.example` extension so it becomes a real `.md` file), and fill it in.

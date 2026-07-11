@@ -1,0 +1,13 @@
+---
+title: "Paper Title"
+summary: "One or two sentence abstract."
+institution: "Your University"
+date: 2022-01-01
+pdfUrl: "/papers/your-paper.pdf"
+---
+
+Optional longer summary or excerpt of the paper.
+
+To use: copy this file into `src/content/research/`, rename it (drop the
+`.example` extension), fill it in, and drop the actual PDF into
+`site/public/papers/`.
